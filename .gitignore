@@ -1,0 +1,13 @@
+.dart_tool/
+.idea/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+pubspec.lock
+*.iml
+
+# Scratch text extracted from the source PDFs (not needed at runtime)
+.book_txt/
+# Large source PDFs are reference material, not app assets
+Books/
