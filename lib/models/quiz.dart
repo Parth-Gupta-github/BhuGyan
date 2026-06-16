@@ -41,6 +41,22 @@ class QuizConfig {
     this.secondsPerQuestion,
   });
 
+  /// The single standard quiz format used for all chapter & mixed quizzes,
+  /// across every class and plan (content difficulty does not vary by plan).
+  static const standard = QuizConfig(
+    questionCount: 8,
+    allowTrueFalse: true,
+    allowStateChoice: true,
+  );
+
+  /// The aspirant full mock-exam format (more questions, timed).
+  static const mock = QuizConfig(
+    questionCount: 25,
+    allowTrueFalse: false,
+    allowStateChoice: true,
+    secondsPerQuestion: 36,
+  );
+
   static QuizConfig forLevel(ContentLevel level) {
     switch (level) {
       case ContentLevel.foundation:

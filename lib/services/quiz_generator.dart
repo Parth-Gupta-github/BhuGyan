@@ -2,7 +2,6 @@ import 'dart:math';
 
 import '../models/chapter.dart';
 import '../models/quiz.dart';
-import '../models/user_profile.dart';
 
 /// Builds quiz questions directly from the curriculum data, so every layer is
 /// automatically quizzable and content + quiz never drift apart.
@@ -10,12 +9,12 @@ class QuizGenerator {
   final Random _rng;
   QuizGenerator([int? seed]) : _rng = Random(seed);
 
-  /// Generate a fresh quiz for [chapters] tuned to [level].
+  /// Generate a fresh quiz for [chapters]. All standard quizzes use the same
+  /// [QuizConfig.standard]; the aspirant mock passes [QuizConfig.mock].
   List<QuizQuestion> generate({
     required List<Chapter> chapters,
-    required ContentLevel level,
+    QuizConfig config = QuizConfig.standard,
   }) {
-    final config = QuizConfig.forLevel(level);
 
     // Shared pools used to build plausible distractors.
     final allStates = <String>{};

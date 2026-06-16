@@ -2,13 +2,21 @@ import 'package:flutter/material.dart' hide Badge;
 
 import '../data/curriculum_repository.dart';
 import '../models/chapter.dart';
+import '../models/entitlements.dart';
 import '../models/game.dart';
 import '../models/quiz.dart';
 import '../models/user_profile.dart';
+import '../services/entitlement_service.dart';
 import '../services/game_service.dart';
 import '../services/profile_service.dart';
 import '../services/quiz_generator.dart';
+import 'aspirant/analytics_screen.dart';
+import 'aspirant/flashcards_screen.dart';
+import 'aspirant/mock_exam_screen.dart';
+import 'aspirant/pyq_screen.dart';
 import 'quiz_screen.dart';
+import 'teacher/custom_quiz_builder_screen.dart';
+import 'upgrade_screen.dart';
 
 /// The gamified "Quiz Arena": a player card with level/XP/coins/streak, a
 /// random Mixed Mock Test, a per-chapter quiz list with earned stars, and the
@@ -40,11 +48,9 @@ class _QuizHomeScreenState extends State<QuizHomeScreen> {
     required ClassLevel level,
     Chapter? chapter,
   }) async {
-    final contentLevel = profile.level;
-    final config = QuizConfig.forLevel(contentLevel);
     final questions = QuizGenerator().generate(
       chapters: chapter != null ? [chapter] : level.chapters,
-      level: contentLevel,
+      config: QuizConfig.standard,
     );
     if (questions.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
@@ -59,8 +65,8 @@ class _QuizHomeScreenState extends State<QuizHomeScreen> {
         title: chapter == null
             ? 'Mixed Mock Test'
             : 'Ch ${chapter.number} · ${chapter.title}',
-        levelLabel: contentLevel.label,
-        secondsPerQuestion: config.secondsPerQuestion,
+        levelLabel: 'Standard',
+        secondsPerQuestion: QuizConfig.standard.secondsPerQuestion,
       ),
     ));
   }
@@ -90,6 +96,48 @@ class _QuizHomeScreenState extends State<QuizHomeScreen> {
               _MixedCard(
                 level: level,
                 onPlay: () => _start(profile, level: level),
+              ),
+              const SizedBox(height: 20),
+              Text('Exam & practice tools',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              _ToolTile(
+                icon: Icons.timer_outlined,
+                title: 'Mock Exam',
+                subtitle: 'Timed, negative marking · cross-class pool',
+                feature: Feature.fullMockExam,
+                builder: (_) => const MockExamScreen(),
+              ),
+              _ToolTile(
+                icon: Icons.help_outline,
+                title: 'PYQ-style Questions',
+                subtitle: 'Map-based previous-year-style MCQs',
+                feature: Feature.pyqQuestions,
+                builder: (_) => const PyqScreen(),
+              ),
+              _ToolTile(
+                icon: Icons.insights_outlined,
+                title: 'Performance Analytics',
+                subtitle: 'Accuracy, topic mastery & trends',
+                feature: Feature.analytics,
+                builder: (_) => const AnalyticsScreen(),
+              ),
+              _ToolTile(
+                icon: Icons.style_outlined,
+                title: 'Flashcards',
+                subtitle: 'Spaced-repetition revision deck',
+                feature: Feature.flashcards,
+                builder: (_) => const FlashcardsScreen(),
+              ),
+              _ToolTile(
+                icon: Icons.tune,
+                title: 'Custom Quiz',
+                subtitle: 'Pick your own chapters',
+                feature: Feature.customQuizBuilder,
+                builder: (_) => const CustomQuizBuilderScreen(),
               ),
               const SizedBox(height: 20),
               Row(
@@ -248,6 +296,50 @@ class _PlayerCard extends StatelessWidget {
           Text(label,
               style: const TextStyle(color: Colors.white70, fontSize: 10.5)),
         ],
+      ),
+    );
+  }
+}
+
+/// A practice/exam tool row. Gated by [feature]: if the plan lacks it, tapping
+/// routes to the Upgrade screen with a small lock badge instead of opening it.
+class _ToolTile extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final Feature feature;
+  final WidgetBuilder builder;
+
+  const _ToolTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.feature,
+    required this.builder,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final unlocked = EntitlementService.instance.can(feature);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        leading: CircleAvatar(
+          backgroundColor: scheme.primaryContainer,
+          child: Icon(icon, color: scheme.primary, size: 20),
+        ),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+        subtitle: Text(subtitle, style: const TextStyle(fontSize: 12)),
+        trailing: Icon(unlocked ? Icons.chevron_right : Icons.lock_outline,
+            color: unlocked ? null : Colors.black38),
+        onTap: () {
+          if (unlocked) {
+            Navigator.of(context).push(MaterialPageRoute(builder: builder));
+          } else {
+            UpgradeScreen.open(context, feature);
+          }
+        },
       ),
     );
   }
