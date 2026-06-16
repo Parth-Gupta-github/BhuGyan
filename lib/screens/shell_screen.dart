@@ -16,6 +16,10 @@ class ShellScreen extends StatefulWidget {
 class _ShellScreenState extends State<ShellScreen> {
   int _index = 0;
 
+  /// Visited-tab history so the system/browser Back button returns to the
+  /// previous tab instead of leaving the app.
+  final List<int> _history = [0];
+
   static const _tabs = [
     HomeScreen(),
     QuizHomeScreen(),
@@ -23,13 +27,38 @@ class _ShellScreenState extends State<ShellScreen> {
     ProfileScreen(),
   ];
 
+  void _select(int i) {
+    if (i == _index) return;
+    setState(() {
+      _history.add(i);
+      _index = i;
+    });
+  }
+
+  void _goBack() {
+    if (_history.length > 1) {
+      _history.removeLast();
+      setState(() => _index = _history.last);
+    } else if (_index != 0) {
+      setState(() => _index = 0);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: IndexedStack(index: _index, children: _tabs),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
+    // Allow the app to actually exit only when we're on the first tab with no
+    // tab history left; otherwise Back walks back through visited tabs.
+    final canPop = _index == 0 && _history.length <= 1;
+    return PopScope(
+      canPop: canPop,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _goBack();
+      },
+      child: Scaffold(
+        body: IndexedStack(index: _index, children: _tabs),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _index,
+          onDestinationSelected: _select,
         destinations: const [
           NavigationDestination(
               icon: Icon(Icons.explore_outlined),
@@ -48,6 +77,7 @@ class _ShellScreenState extends State<ShellScreen> {
               selectedIcon: Icon(Icons.person),
               label: 'Profile'),
         ],
+        ),
       ),
     );
   }
