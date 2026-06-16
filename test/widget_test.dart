@@ -44,10 +44,7 @@ void main() {
 
   test('quiz generator builds questions from Class 10 data', () {
     final level = CurriculumRepository.byGrade(10);
-    final qs = QuizGenerator(1).generate(
-      chapters: level.chapters,
-      level: ContentLevel.core,
-    );
+    final qs = QuizGenerator(1).generate(chapters: level.chapters);
     expect(qs, isNotEmpty);
     for (final q in qs) {
       expect(q.options.length, greaterThanOrEqualTo(2));
@@ -102,10 +99,7 @@ void main() {
 
   test('quiz generates for every authored grade', () {
     for (final level in CurriculumRepository.levels.where((l) => l.available)) {
-      final qs = QuizGenerator(7).generate(
-        chapters: level.chapters,
-        level: ContentLevel.core,
-      );
+      final qs = QuizGenerator(7).generate(chapters: level.chapters);
       expect(qs, isNotEmpty, reason: 'no quiz for Class ${level.grade}');
     }
   });

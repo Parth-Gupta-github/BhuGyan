@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BhuGyan — Stakeholder Report (with app screenshots)</title>
+<style>
+  :root{--blue:#1565C0;--bg:#F6F8FB;--ink:#0E1116;--muted:#5b6675;--line:#D9DFE8;
+        --green:#2E7D32;--amber:#E6A700;--purple:#6A1B9A}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#eef1f5;
+       line-height:1.45;font-size:14px}
+  .page{max-width:1180px;margin:0 auto;background:#fff;padding:40px 50px 60px;box-shadow:0 2px 20px rgba(0,0,0,.06)}
+  h1{font-size:31px;margin:0 0 2px;color:var(--blue)}
+  h2{font-size:22px;margin:46px 0 4px;color:var(--blue);border-bottom:3px solid var(--blue);padding-bottom:6px}
+  h3{font-size:13px;margin:18px 0 8px;color:#33414f;text-transform:uppercase;letter-spacing:.6px}
+  p{margin:8px 0;color:#28313d}.sub{color:var(--muted);font-weight:500}
+  .lead{color:var(--muted);max-width:820px}
+  a{color:var(--blue)}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;font-size:12.5px}
+  .tag{font-size:10px;font-weight:800;letter-spacing:.4px;padding:2px 7px;border-radius:4px;color:#fff;text-transform:uppercase}
+  .t-live{background:var(--green)}.t-built{background:var(--blue)}.t-plan{background:var(--amber)}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 14px;background:#f3f6fb;
+        border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .fbox{background:#fff;border:1px solid var(--blue);color:var(--blue);font-weight:600;font-size:12px;
+        border-radius:8px;padding:5px 10px;white-space:nowrap}
+  .fbox.alt{border-color:var(--purple);color:var(--purple)}.fbox.mut{border-color:var(--line);color:var(--muted);font-weight:500}
+  .arr{color:var(--muted);font-weight:700}
+  .band{display:flex;align-items:center;gap:8px;margin:18px 0 2px;font-size:12.5px;font-weight:700;color:#33414f}
+  .band::before{content:"";flex:0 0 14px;height:3px;background:var(--blue);border-radius:2px}
+  .grid{display:flex;flex-wrap:wrap;gap:22px;margin:10px 0 4px}
+  .unit{width:256px}
+  .unit img{width:256px;border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 16px rgba(0,0,0,.12);display:block}
+  .cap{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px;font-weight:500}
+  .wide{width:100%;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 18px rgba(0,0,0,.12);display:block;margin:6px 0}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+  th{background:#eaf1fb;color:#1b2a3d}.c{text-align:center}
+  .yes{color:var(--green);font-weight:800}.no{color:#b7bfca}
+  .note{background:#f3f6fb;border-left:4px solid var(--blue);padding:10px 14px;border-radius:6px;margin:12px 0;font-size:13px}
+  .steps{counter-reset:s;margin:10px 0 6px;padding:0;list-style:none;max-width:840px}
+  .steps li{position:relative;padding:0 0 16px 44px;min-height:30px}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;
+       border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:flex;align-items:center;
+       justify-content:center;font-size:13px}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:13px;top:30px;bottom:0;width:2px;background:#cdd7e4}
+  .steps b{display:block;font-size:13.5px}
+  .steps .r{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .steps .r::before{content:"\2193  ";color:var(--blue);font-weight:800}
+  ul.clean{margin:8px 0;padding-left:18px}ul.clean li{margin:4px 0}
+  .foot{margin-top:30px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:11px}
+  @media print{
+    body{background:#fff}.page{box-shadow:none;max-width:none;padding:0 6mm}
+    h2{break-before:page}h2:first-of-type{break-before:auto}
+    .grid,.flow,.unit,table,.wide{break-inside:avoid}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>BhuGyan — Stakeholder Report</h1>
+  <div class="sub">Maps that teach · offline, personalized NCERT Geography (Classes 6–12) · every image is a real screenshot of the built app</div>
+  <p class="lead">This report documents every stakeholder: who they are, the screens they use, and the
+  full flow from the starting page through all functionality. Each persona section shows the complete
+  journey — the shared base screens <i>plus</i> that role's extra tools. Phone screens share one
+  four-tab shell (<b>Explore · Quiz · Library · Profile</b>); the institution console is a separate web
+  dashboard. Classes 6–12 use the same standard map, notes &amp; quiz format — <b>plans differ by class
+  access and role tools, not content difficulty</b>.</p>
+
+  <h3>Primary navigation flow</h3>
+  <div class="flow">
+    <span class="fbox">Onboarding</span><span class="arr">→</span>
+    <span class="fbox">Explore</span><span class="arr">⇄</span>
+    <span class="fbox">Quiz</span><span class="arr">⇄</span>
+    <span class="fbox">Library</span><span class="arr">⇄</span>
+    <span class="fbox">Profile</span><span class="arr">→</span>
+    <span class="fbox mut">Upgrade / Plans</span>
+  </div>
+  <p class="sub" style="font-size:12px">Every locked feature routes to the Upgrade screen (never a dead end). Plan + persona resolve one <i>Entitlements</i> object that gates class access and role tools.</p>
+
+  <!-- STUDENT -->
+  <h2>1 · Student</h2>
+  <p>Picks <b>Student + class</b> at onboarding and is locked to that class. This is the complete base
+  journey every other persona also starts from.</p>
+  <div class="flow">
+    <span class="fbox">Onboarding</span><span class="arr">→</span>
+    <span class="fbox">Explore</span><span class="arr">→</span>
+    <span class="fbox">Map · tap state</span><span class="arr">→</span>
+    <span class="fbox">Detail · Points/Bookmark/Note</span><span class="arr">|</span>
+    <span class="fbox">Quiz Arena</span><span class="arr">→</span>
+    <span class="fbox">Question</span><span class="arr">→</span>
+    <span class="fbox">Library</span><span class="arr">→</span>
+    <span class="fbox">Profile</span><span class="arr">→</span>
+    <span class="fbox mut">Plans</span>
+  </div>
+  <h3>Step-by-step — what happens after each tap</h3>
+  <ol class="steps">
+    <li><b>Tap “Student”</b><div class="r">The “My class” chips appear so you can pick your grade.</div></li>
+    <li><b>Tap a class (e.g. Class 6), then “Start exploring”</b><div class="r">Your profile is saved; the app opens the <b>Explore</b> tab — locked to your class.</div></li>
+    <li><b>Tap a chapter in Explore</b><div class="r">The <b>Map</b> opens with that chapter's thematic layers.</div></li>
+    <li><b>Tap a layer chip, then tap a state on the map</b><div class="r">The map recolours; a <b>detail panel</b> shows the state's facts (+ Points / Bookmark / Note).</div></li>
+    <li><b>Go to the Quiz tab → tap a chapter (or Mixed Mock)</b><div class="r">The <b>Quiz question</b> screen runs; correct answers build a combo.</div></li>
+    <li><b>Finish the quiz</b><div class="r">The <b>Results</b> screen shows score, XP, coins, stars &amp; any new badges.</div></li>
+    <li><b>Open Library / Profile</b><div class="r">Library lists your bookmarks &amp; notes; Profile shows stats and the Plan &amp; settings menu.</div></li>
+  </ol>
+  <div class="grid">
+    <div class="unit"><img src="docs/screens/01_onboarding.png"><div class="cap">1 · Onboarding — Student selected</div></div>
+    <div class="unit"><img src="docs/screens/02_explore.png"><div class="cap">2 · Explore — class, fact-of-the-day, chapters</div></div>
+    <div class="unit"><img src="docs/screens/03_map.png"><div class="cap">3 · Map — thematic layers &amp; detail</div></div>
+    <div class="unit"><img src="docs/screens/04_quiz_arena.png"><div class="cap">4 · Quiz Arena — player card + chapters</div></div>
+    <div class="unit"><img src="docs/screens/05_quiz_question.png"><div class="cap">5 · Quiz question — combo + feedback</div></div>
+    <div class="unit"><img src="docs/screens/06_library.png"><div class="cap">6 · Library — bookmarks &amp; notes</div></div>
+    <div class="unit"><img src="docs/screens/07_profile.png"><div class="cap">7 · Profile — stats, plan, settings</div></div>
+    <div class="unit"><img src="docs/screens/08_upgrade.png"><div class="cap">8 · Plans &amp; Upgrade</div></div>
+  </div>
+
+  <!-- ASPIRANT -->
+  <h2>2 · UPSC / Competitive Aspirant</h2>
+  <p>Uses the <b>full base journey below</b> with <b>all classes 6–12 unlocked</b>, then adds the exam
+  toolkit (Quiz tab → “Exam &amp; practice tools”).</p>
+  <div class="flow">
+    <span class="fbox mut">…base journey…</span><span class="arr">→</span>
+    <span class="fbox">Quiz → Exam tools</span><span class="arr">→</span>
+    <span class="fbox">Mock Exam (timed, −ve)</span><span class="arr">→</span>
+    <span class="fbox">Net score + review</span><span class="arr">|</span>
+    <span class="fbox">Analytics</span><span class="arr">·</span>
+    <span class="fbox">Flashcards</span><span class="arr">·</span>
+    <span class="fbox">PYQ</span>
+  </div>
+  <h3>Step-by-step — what happens after each tap</h3>
+  <ol class="steps">
+    <li><b>Tap “UPSC Aspirant”</b><div class="r">No class chips — aspirants get every class. Tap “Start exploring”.</div></li>
+    <li><b>Explore shows the all-classes grid (6–12)</b><div class="r">Tap any class card → its map opens directly; switch chapters from the drawer. Maps, points &amp; quizzes work just as for students.</div></li>
+    <li><b>Quiz tab → “Exam &amp; practice tools” → Mock Exam</b><div class="r">A timed cross-class paper opens with negative marking (+2 / −0.66) and a question palette.</div></li>
+    <li><b>Mark / answer questions, then tap Submit</b><div class="r">You get a <b>net score</b> with a full review (your answer vs correct + explanation).</div></li>
+    <li><b>Open Analytics / Flashcards / PYQ from the same menu</b><div class="r">Analytics shows accuracy &amp; weak areas; Flashcards run spaced-repetition; PYQ gives map-based MCQs.</div></li>
+  </ol>
+  <div class="band">Shared base — every persona starts here</div>
+  <div class="grid">
+    <div class="unit"><img src="docs/screens/01b_onboarding_aspirant.png"><div class="cap">Onboarding — UPSC Aspirant selected</div></div>
+    <div class="unit"><img src="docs/screens/02b_explore_all.png"><div class="cap">Explore — all classes 6–12 (tap a class to open it)</div></div>
+    <div class="unit"><img src="docs/screens/03_map.png"><div class="cap">Map — layers &amp; detail</div></div>
+    <div class="unit"><img src="docs/screens/04_quiz_arena.png"><div class="cap">Quiz Arena</div></div>
+    <div class="unit"><img src="docs/screens/05_quiz_question.png"><div class="cap">Quiz question</div></div>
+    <div class="unit"><img src="docs/screens/06_library.png"><div class="cap">Library</div></div>
+    <div class="unit"><img src="docs/screens/07_profile.png"><div class="cap">Profile</div></div>
+  </div>
+  <div class="band">Aspirant exam toolkit</div>
+  <div class="grid">
+    <div class="unit"><img src="docs/screens/15_mock_exam.png"><div class="cap">Mock Exam — timer, negative marking, palette</div></div>
+    <div class="unit"><img src="docs/screens/12_analytics.png"><div class="cap">Performance analytics</div></div>
+    <div class="unit"><img src="docs/screens/13_flashcards.png"><div class="cap">Flashcard revision deck</div></div>
+    <div class="unit"><img src="docs/screens/14_pyq.png"><div class="cap">PYQ-style questions</div></div>
+  </div>
+  <div class="note"><b>Also built:</b> the cross-class Mixed Mock pool (6–12) reuses the quiz engine.
+  Topic-mastery uses sample data until per-topic tracking is wired.</div>
+
+  <!-- TEACHER -->
+  <h2>3 · Teacher / Educator</h2>
+  <p>Uses the <b>full base journey</b> with all classes, then adds the teaching toolkit
+  (Profile → Teacher Tools): presenting, assigning and authoring.</p>
+  <div class="flow">
+    <span class="fbox mut">…base journey…</span><span class="arr">→</span>
+    <span class="fbox">Profile → Teacher Tools</span><span class="arr">→</span>
+    <span class="fbox">Presentation (annotate)</span><span class="arr">·</span>
+    <span class="fbox">Assign → results</span><span class="arr">·</span>
+    <span class="fbox">Scheduler</span><span class="arr">·</span>
+    <span class="fbox">Custom layer</span><span class="arr">·</span>
+    <span class="fbox">Custom quiz</span>
+  </div>
+  <h3>Step-by-step — what happens after each tap</h3>
+  <ol class="steps">
+    <li><b>Tap “Teacher”</b><div class="r">No class chips — teachers get every class. Tap “Start exploring”.</div></li>
+    <li><b>Explore shows the all-classes grid</b><div class="r">Tap any class card → its map opens for teaching; everything the students see is available.</div></li>
+    <li><b>Profile tab → “Teacher tools”</b><div class="r">Opens the teaching hub: Presentation, Assign, Scheduler, Custom layer, Custom quiz.</div></li>
+    <li><b>Tap “Presentation mode”</b><div class="r">Full-screen dark map; turn on the pen to annotate live while teaching.</div></li>
+    <li><b>Tap “Assign a quiz”</b><div class="r">Generates a share-code for the class and shows a live results table.</div></li>
+    <li><b>Tap “Custom layer editor”</b><div class="r">Build your own map layer (state → value) with a live preview, then save it.</div></li>
+  </ol>
+  <div class="band">Shared base — every persona starts here</div>
+  <div class="grid">
+    <div class="unit"><img src="docs/screens/01c_onboarding_teacher.png"><div class="cap">Onboarding — Teacher selected</div></div>
+    <div class="unit"><img src="docs/screens/02b_explore_all.png"><div class="cap">Explore — all classes 6–12 (tap a class to open it)</div></div>
+    <div class="unit"><img src="docs/screens/03_map.png"><div class="cap">Map — layers &amp; detail</div></div>
+    <div class="unit"><img src="docs/screens/04_quiz_arena.png"><div class="cap">Quiz Arena</div></div>
+    <div class="unit"><img src="docs/screens/06_library.png"><div class="cap">Library</div></div>
+    <div class="unit"><img src="docs/screens/07b_profile_tools.png"><div class="cap">Profile — role tools (Teacher Tools, Admin)</div></div>
+  </div>
+  <div class="band">Teacher toolkit</div>
+  <div class="grid">
+    <div class="unit"><img src="docs/screens/16_teacher_tools.png"><div class="cap">Teacher Tools hub</div></div>
+    <div class="unit"><img src="docs/screens/21_presentation.png"><div class="cap">Presentation mode — annotate on map</div></div>
+    <div class="unit"><img src="docs/screens/17_assign.png"><div class="cap">Assign quiz — share-code + results</div></div>
+    <div class="unit"><img src="docs/screens/18_scheduler.png"><div class="cap">Assignment scheduler</div></div>
+    <div class="unit"><img src="docs/screens/19_custom_layer.png"><div class="cap">Custom layer editor (live preview)</div></div>
+    <div class="unit"><img src="docs/screens/20_custom_quiz.png"><div class="cap">Custom quiz builder</div></div>
+  </div>
+
+  <!-- PARENT & A11Y -->
+  <h2>4 · Parent &amp; Accessibility</h2>
+  <p><b>Parent:</b> a read-only progress view opened from the child's Profile — no separate login.
+  <b>Accessibility:</b> toggles that apply to every screen, on any plan. <b>Export:</b> a printable view
+  of the learner's notes &amp; bookmarks.</p>
+  <div class="flow">
+    <span class="fbox">Profile</span><span class="arr">→</span>
+    <span class="fbox">Parent progress (read-only)</span><span class="arr">|</span>
+    <span class="fbox">Profile → Accessibility</span><span class="arr">→</span>
+    <span class="fbox mut">Applies app-wide</span><span class="arr">|</span>
+    <span class="fbox">Export</span>
+  </div>
+  <h3>Step-by-step</h3>
+  <ol class="steps">
+    <li><b>On the child's device, open Profile → “Parent progress view”</b><div class="r">A read-only snapshot opens (“Parth's Progress”) — chapters, stars, streak. Nothing can be edited.</div></li>
+    <li><b>Profile → “Accessibility &amp; display”</b><div class="r">Toggle dark mode, read-aloud, screen-reader labels or text size — changes apply across every screen instantly.</div></li>
+    <li><b>Profile → “Export notes &amp; bookmarks”</b><div class="r">Opens a printable view of the learner's saved material.</div></li>
+  </ol>
+  <div class="grid">
+    <div class="unit"><img src="docs/screens/10_parent.png"><div class="cap">Parent — read-only progress (Parth)</div></div>
+    <div class="unit"><img src="docs/screens/09_accessibility.png"><div class="cap">Accessibility &amp; display settings</div></div>
+    <div class="unit"><img src="docs/screens/11_export.png"><div class="cap">Export — notes &amp; bookmarks</div></div>
+  </div>
+
+  <!-- INSTITUTIONAL -->
+  <h2>5 · Institutional — Admin Dashboard</h2>
+  <p>Schools, coaching, govt, NGOs and libraries: learners and teachers use the mobile app; co-ordinators
+  use this <b>sidebar web dashboard</b> that reads synced data and never touches student devices. (Real
+  sync needs the backend — shown here with sample data.)</p>
+  <div class="flow">
+    <span class="fbox">Overview</span><span class="arr">·</span>
+    <span class="fbox">Classes</span><span class="arr">·</span>
+    <span class="fbox">Assignments</span><span class="arr">·</span>
+    <span class="fbox">Students</span><span class="arr">·</span>
+    <span class="fbox">Licences</span><span class="arr">·</span>
+    <span class="fbox">Content</span>
+  </div>
+  <h3>Step-by-step</h3>
+  <ol class="steps">
+    <li><b>Co-ordinator opens the web dashboard</b><div class="r">Lands on <b>Overview</b> — students, active-this-week, average score and seats used.</div></li>
+    <li><b>Sidebar → Assignments</b><div class="r">Create an assignment (class · chapter · quiz · due date) and watch the submissions table fill in.</div></li>
+    <li><b>Sidebar → Licences &amp; Content</b><div class="r">Manage seats, enable a custom state-content pack, and register no-login shared devices.</div></li>
+  </ol>
+  <img class="wide" src="docs/screens/22_admin.png">
+  <div class="cap">Admin web dashboard — Overview (metrics + class-progress roll-up). The sidebar switches to Classes / Assignments / Students / Licences / Content.</div>
+
+  <!-- CONTRIBUTORS -->
+  <h2>6 · Contributors &amp; Enablers</h2>
+  <p>No end-user screen — they work through an authoring surface over the <b>same content model</b>, so a
+  change flows to every learner (map, detail panel, points and quizzes at once).</p>
+  <ul class="clean">
+    <li><b>Subject-matter expert</b> — reviews/corrects layer data, facts &amp; notes via the Custom layer
+      editor form. <span class="tag t-built">Built (demo data)</span></li>
+    <li><b>Translator / localizer</b> — externalized strings for Hindi + regional languages.
+      <span class="tag t-plan">Planned</span></li>
+    <li><b>Development team</b> — maintains the single <code>ThematicLayer</code> model feeding map, detail
+      panel, points &amp; quizzes. <span class="tag t-live">Live</span></li>
+  </ul>
+
+  <!-- MATRIX -->
+  <h2>Feature → Plan Matrix</h2>
+  <table>
+    <tr><th>Feature</th><th class="c">Free</th><th class="c">Student</th><th class="c">Aspirant Pro</th><th class="c">Educator</th><th class="c">Institutional</th></tr>
+    <tr><td>Offline map, layers, detail, Points, Fact of the day</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Chapter quizzes &amp; gamification</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Mixed Mock, explanations, bookmarks, notes, export</td><td class="c no">–</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Local study reminders</td><td class="c no">–</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">–</td></tr>
+    <tr><td>Custom quiz builder</td><td class="c no">–</td><td class="c no">–</td><td class="c no">–</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Class access</td><td class="c">1 class</td><td class="c">own</td><td class="c">all 6–12</td><td class="c">all 6–12</td><td class="c">all 6–12</td></tr>
+    <tr><td>Aspirant tools (mock, PYQ, analytics, flashcards, tags)</td><td class="c no">–</td><td class="c no">–</td><td class="c yes">✓</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+    <tr><td>Teacher tools (present, annotate, assign, scheduler, editor)</td><td class="c no">–</td><td class="c no">–</td><td class="c no">–</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Parent progress view</td><td class="c no">–</td><td class="c yes">✓</td><td class="c no">–</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Admin dashboard, custom state content, multi-user install</td><td class="c no">–</td><td class="c no">–</td><td class="c no">–</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+    <tr><td>Accessibility (dark mode, TTS, text size, labels)</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+    <tr><td>Global leaderboard <span class="sub">(needs internet)</span></td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+  </table>
+
+  <!-- STATUS -->
+  <h2>Build Status &amp; Architecture</h2>
+  <h3>Implemented</h3>
+  <ul class="clean">
+    <li><b>Entitlement layer</b> — 5 plans + one <code>Entitlements</code> object gating every feature; locked taps route to Upgrade.</li>
+    <li><b>All screens above are built and navigable</b> (Student set fully live; Aspirant/Teacher/Parent/Admin use sample data where a backend would supply real figures).</li>
+    <li><b>One content model</b> — <code>ThematicLayer</code> feeds the map, detail panel, points and the quiz generator (questions generated from data, never hand-stored).</li>
+    <li><b>Offline-first</b> — all state via <code>shared_preferences</code>; single Flutter codebase (Android / iOS / web / desktop). Dark mode &amp; global text-scaling work app-wide.</li>
+  </ul>
+  <h3>Next phase (needs backend)</h3>
+  <ul class="clean">
+    <li>Cloud sync &amp; the 3 online features (leaderboard, assignment sync, admin live data).</li>
+    <li>Real PDF export (printable preview today), Hindi/regional localization, build flavors, and a standalone web/React admin app (rendered in-app here).</li>
+  </ul>
+
+  <div class="foot">BhuGyan — Stakeholder Report · images are live screenshots from the built app
+  (<code>docs/screens/</code>). Open in a browser and use <b>Print → Save as PDF</b> to export.</div>
+
+</div>
+</body>
+</html>
