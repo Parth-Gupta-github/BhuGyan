@@ -3,10 +3,8 @@ import 'package:flutter/material.dart';
 import '../data/curriculum_repository.dart';
 import '../models/chapter.dart';
 import '../models/library_item.dart';
-import '../models/user_profile.dart';
 import '../services/geojson_loader.dart';
 import '../services/library_service.dart';
-import '../services/profile_service.dart';
 import '../widgets/detail_panel.dart';
 import '../widgets/india_map.dart';
 import '../widgets/layer_selector.dart';
@@ -25,6 +23,7 @@ class MapScreen extends StatefulWidget {
 class _MapScreenState extends State<MapScreen> {
   final GeoJsonLoader _loader = GeoJsonLoader();
   final TransformationController _viewController = TransformationController();
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   bool _loading = true;
   String? _error;
@@ -37,8 +36,6 @@ class _MapScreenState extends State<MapScreen> {
 
   Chapter get _chapter => widget.level.chapters[_chapterIndex];
   ThematicLayer get _layer => _chapter.layers[_layerIndex];
-  ContentLevel get _level =>
-      ProfileService.instance.profile?.level ?? ContentLevel.core;
 
   @override
   void initState() {
@@ -162,7 +159,7 @@ class _MapScreenState extends State<MapScreen> {
       context: context,
       showDragHandle: false,
       isScrollControlled: true,
-      builder: (_) => PointsPanel(layer: _layer, level: _level),
+      builder: (_) => PointsPanel(layer: _layer),
     );
   }
 
@@ -188,7 +185,14 @@ class _MapScreenState extends State<MapScreen> {
     final focus = _selectedMarker?.label ?? _selectedState;
 
     return Scaffold(
+      key: _scaffoldKey,
       appBar: AppBar(
+        // Explicit back button so it isn't replaced by the drawer's hamburger.
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          tooltip: 'Back',
+          onPressed: () => Navigator.of(context).maybePop(),
+        ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -200,6 +204,11 @@ class _MapScreenState extends State<MapScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Chapters',
+            onPressed: () => _scaffoldKey.currentState?.openDrawer(),
+            icon: const Icon(Icons.menu_book_outlined),
+          ),
           // Bookmark the whole layer; reflects current saved state live.
           AnimatedBuilder(
             animation: LibraryService.instance,

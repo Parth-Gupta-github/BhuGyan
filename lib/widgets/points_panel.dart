@@ -1,20 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../models/chapter.dart';
-import '../models/user_profile.dart';
 
-/// Bottom-sheet content listing the "points to remember" for a layer, filtered
-/// to the user's content level.
+/// Bottom-sheet content listing all "points to remember" for a layer. Content
+/// is standard for every class & plan (no per-plan difficulty tiers).
 class PointsPanel extends StatelessWidget {
   final ThematicLayer layer;
-  final ContentLevel level;
 
-  const PointsPanel({super.key, required this.layer, required this.level});
+  const PointsPanel({super.key, required this.layer});
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final points = layer.pointsFor(level);
+    final points = layer.keyPoints;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
@@ -47,7 +45,7 @@ class PointsPanel extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 2),
-          Text('${layer.title} · ${level.label} level',
+          Text(layer.title,
               style: const TextStyle(color: Colors.black54, fontSize: 12.5)),
           const SizedBox(height: 14),
           if (points.isEmpty)

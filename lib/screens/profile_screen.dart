@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
 
+import '../models/entitlements.dart';
 import '../models/user_profile.dart';
+import '../services/entitlement_service.dart';
 import '../services/game_service.dart';
 import '../services/library_service.dart';
 import '../services/profile_service.dart';
 import '../services/quiz_service.dart';
 import '../widgets/level_badge.dart';
+import 'accessibility_settings_screen.dart';
+import 'admin/admin_dashboard_screen.dart';
+import 'export_preview_screen.dart';
+import 'parent_progress_screen.dart';
+import 'teacher/teacher_tools_screen.dart';
+import 'upgrade_screen.dart';
 
 /// The "Profile" tab: who you are, your stats, and controls to change persona /
 /// class or start over.
@@ -22,6 +30,7 @@ class ProfileScreen extends StatelessWidget {
           LibraryService.instance,
           QuizService.instance,
           GameService.instance,
+          EntitlementService.instance,
         ]),
         builder: (context, _) {
           final profile = ProfileService.instance.profile;
@@ -29,6 +38,7 @@ class ProfileScreen extends StatelessWidget {
           final scheme = Theme.of(context).colorScheme;
           final best = QuizService.instance.best;
           final game = GameService.instance;
+          final ent = EntitlementService.instance.current;
 
           return ListView(
             padding: const EdgeInsets.all(16),
@@ -130,6 +140,53 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 20),
+              _sectionLabel(context, 'Plan & tools'),
+              _navTile(
+                context,
+                icon: Icons.workspace_premium_outlined,
+                title: 'Plan & upgrade',
+                subtitle: 'Current: ${ent.plan.label}',
+                onTap: () => UpgradeScreen.open(context),
+              ),
+              _gatedTile(context,
+                  icon: Icons.picture_as_pdf_outlined,
+                  title: 'Export notes & bookmarks',
+                  subtitle: 'Save your study material',
+                  feature: Feature.exportPdf,
+                  builder: (_) => const ExportPreviewScreen()),
+              _gatedTile(context,
+                  icon: Icons.family_restroom,
+                  title: 'Parent progress view',
+                  subtitle: 'Read-only progress for guardians',
+                  feature: Feature.parentProgress,
+                  builder: (_) => const ParentProgressScreen()),
+              if (ent.can(Feature.presentationMode)) ...[
+                _navTile(context,
+                    icon: Icons.co_present_outlined,
+                    title: 'Teacher tools',
+                    subtitle: 'Present, assign, schedule, build content',
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                        builder: (_) => const TeacherToolsScreen()))),
+              ],
+              if (ent.can(Feature.adminDashboard))
+                _navTile(context,
+                    icon: Icons.admin_panel_settings_outlined,
+                    title: 'Institutional admin',
+                    subtitle: 'Seats, classes, assignments, content',
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                        builder: (_) => const AdminDashboardScreen()))),
+              const SizedBox(height: 16),
+              _sectionLabel(context, 'Settings'),
+              _navTile(
+                context,
+                icon: Icons.accessibility_new,
+                title: 'Accessibility & display',
+                subtitle: 'Dark mode, text size, read-aloud',
+                onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                    builder: (_) => const AccessibilitySettingsScreen())),
+              ),
+              const SizedBox(height: 16),
+              _sectionLabel(context, 'Profile'),
               ListTile(
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12)),
@@ -161,6 +218,64 @@ class ProfileScreen extends StatelessWidget {
             ],
           );
         },
+      ),
+    );
+  }
+
+  Widget _sectionLabel(BuildContext context, String text) => Padding(
+        padding: const EdgeInsets.only(left: 4, bottom: 8),
+        child: Text(text.toUpperCase(),
+            style: const TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 0.6,
+                color: Colors.black45)),
+      );
+
+  Widget _navTile(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: ListTile(
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          tileColor: Theme.of(context).cardColor,
+          leading: Icon(icon),
+          title: Text(title),
+          subtitle: Text(subtitle),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: onTap,
+        ),
+      );
+
+  /// A tile gated by [feature]: unlocked → opens [builder]; locked → Upgrade.
+  Widget _gatedTile(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required Feature feature,
+    required WidgetBuilder builder,
+  }) {
+    final unlocked = EntitlementService.instance.can(feature);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        tileColor: Theme.of(context).cardColor,
+        leading: Icon(icon),
+        title: Text(title),
+        subtitle: Text(subtitle),
+        trailing: Icon(unlocked ? Icons.chevron_right : Icons.lock_outline,
+            color: unlocked ? null : Colors.black38),
+        onTap: () => unlocked
+            ? Navigator.of(context).push(MaterialPageRoute(builder: builder))
+            : UpgradeScreen.open(context, feature),
       ),
     );
   }

@@ -17,6 +17,9 @@ class LibraryScreen extends StatelessWidget {
         appBar: AppBar(
           title: const Text('My Library'),
           bottom: const TabBar(
+            labelColor: Colors.white,
+            unselectedLabelColor: Colors.white70,
+            indicatorColor: Colors.white,
             tabs: [
               Tab(text: 'Bookmarks', icon: Icon(Icons.bookmark_border)),
               Tab(text: 'Notes', icon: Icon(Icons.sticky_note_2_outlined)),

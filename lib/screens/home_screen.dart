@@ -2,38 +2,55 @@ import 'package:flutter/material.dart';
 
 import '../data/curriculum_repository.dart';
 import '../models/user_profile.dart';
+import '../services/entitlement_service.dart';
 import '../services/profile_service.dart';
+import '../widgets/fact_of_the_day.dart';
 import '../widgets/level_badge.dart';
 import 'map_screen.dart';
 
-/// The "Explore" tab. Adapts to the user:
-///  - students see their own class front-and-centre (classes are locked);
-///  - aspirants and teachers see every class as a grid.
+/// The "Explore" tab. Class access is governed by the plan/entitlement:
+///  - all-class plans see every class as a grid;
+///  - single-class plans (Free / Student) see just their accessible class.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-      animation: ProfileService.instance,
+      animation: Listenable.merge(
+          [ProfileService.instance, EntitlementService.instance]),
       builder: (context, _) {
         final profile = ProfileService.instance.profile;
         if (profile == null) return const SizedBox.shrink();
+        final allClasses = EntitlementService.instance.canOpenAllClasses;
         return Scaffold(
           body: SafeArea(
             child: CustomScrollView(
               slivers: [
                 SliverToBoxAdapter(child: _Header(profile: profile)),
-                if (profile.seesAllGrades)
+                const SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(14, 14, 14, 0),
+                    child: FactOfTheDay(),
+                  ),
+                ),
+                if (allClasses)
                   _AllGradesGrid()
                 else
-                  _StudentClass(profile: profile),
+                  _StudentClass(grade: _accessibleGrade(profile)),
               ],
             ),
           ),
         );
       },
     );
+  }
+
+  /// The single class a Free/Student plan may open.
+  static int _accessibleGrade(UserProfile profile) {
+    final available =
+        CurriculumRepository.levels.map((l) => l.grade).toList();
+    return EntitlementService.instance.accessibleGrades(profile, available).first;
   }
 }
 
@@ -109,14 +126,14 @@ class _AllGradesGrid extends StatelessWidget {
   }
 }
 
-/// A student's own class: a chapter list they can dive straight into.
+/// A single accessible class: a chapter list to dive straight into.
 class _StudentClass extends StatelessWidget {
-  final UserProfile profile;
-  const _StudentClass({required this.profile});
+  final int grade;
+  const _StudentClass({required this.grade});
 
   @override
   Widget build(BuildContext context) {
-    final level = CurriculumRepository.byGrade(profile.grade ?? 10);
+    final level = CurriculumRepository.byGrade(grade);
     final scheme = Theme.of(context).colorScheme;
 
     if (!level.available) {

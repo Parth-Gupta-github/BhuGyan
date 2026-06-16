@@ -9,8 +9,10 @@ import '../models/geo_feature.dart';
 class GeoJsonLoader {
   static const _assetPath = 'assets/data/india_states.geojson';
 
-  List<GeoFeature>? _cache;
-  GeoBounds? _bounds;
+  // Shared across every loader instance: the bundled boundary never changes, so
+  // it is parsed once and reused (avoids re-parsing on each map open).
+  static List<GeoFeature>? _cache;
+  static GeoBounds? _bounds;
 
   List<GeoFeature> get features => _cache ?? const [];
   GeoBounds get bounds => _bounds ?? const GeoBounds(68, 6, 98, 36);
