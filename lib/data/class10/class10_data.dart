@@ -700,6 +700,32 @@ class Class10Data {
           'West Bengal', 'Jharkhand', 'Bihar', 'Uttar Pradesh',
         },
       ),
+      ThematicLayer(
+        id: 'bengaluru_metro_wards',
+        title: 'Bengaluru Metro: Compare Two Corporations',
+        description: 'South has a mapped metro station in 18 of its 72 '
+            'wards. West has one in 16 of its 112 wards. Which has the '
+            'larger percentage? What percentage do they have together?',
+        type: LayerType.markers,
+        markers: [
+          MapMarker('Bengaluru', 12.97, 77.59,
+              note: 'City location. In the November 2026 station snapshot, '
+                  '59 of the 369 mapped wards contain a station point.'),
+        ],
+        stateFacts: {
+          'Karnataka': 'A station near a ward boundary can serve people '
+              'on both sides. What else would you map to compare access?',
+        },
+        keyPoints: const [
+          KeyPoint('South: 18 ÷ 72 = 25%. West: 16 ÷ 112 ≈ 14.3%.'),
+          KeyPoint('Together, 34 of 184 wards contain a station point: '
+              'about 18.5%. Adding the counts gives each ward equal weight.',
+              minLevel: ContentLevel.core),
+          KeyPoint('Ask learners to sketch a station beside a ward boundary. '
+              'How would walking routes change their interpretation?',
+              minLevel: ContentLevel.educator),
+        ],
+      ),
     ],
   );
 }

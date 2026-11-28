@@ -97,6 +97,11 @@ statistics. Curriculum content is sourced from the NCERT Geography textbooks
 has many soils/crops/minerals, the dominant or textbook-notable ones are used.
 Marker coordinates are rounded.
 
+For the Class 10 transport chapter, the [Bengaluru metro ward activity](https://lmo0317.github.io/modumath-probability-lab/bengaluru-metro-wards/?via=bhugyan_class10_transport)
+by ModuMath includes the ward map, worked percentages and downloadable data.
+The exercise in the app works offline. The map uses November 2026 station
+points from OpenStreetMap contributors and ward boundaries from OpenCity.
+
 > The bundled India-states GeoJSON predates the 2014 Telangana split, so
 > Telangana is shown as part of Andhra Pradesh (and there is no separate
 > Ladakh). Swap in a newer boundary file at
